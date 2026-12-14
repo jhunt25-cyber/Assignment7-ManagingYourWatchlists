@@ -1,0 +1,50 @@
+function MovieCard({ movie }) {
+      const toggleFavorite = () => {
+      const favorites = JSON.parse(
+        localStorage.getItem("favorites") || "[]"
+      );
+
+      const alreadyFavorite = favorites.some(
+        (item) => item.id === movie.id
+      );
+
+      let updatedFavorites;
+
+      if (alreadyFavorite) {
+        updatedFavorites = favorites.filter(
+          (item) => item.id !== movie.id
+        );
+      } else {
+        updatedFavorites = [...favorites, movie];
+      }
+
+      localStorage.setItem(
+        "favorites",
+        JSON.stringify(updatedFavorites)
+      );
+    };
+  return (
+    <div className="movie-card">
+      <div className="movie-poster">
+        <img
+           src={
+             movie.poster_path
+               ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+               : "/placeholder.jpg"
+            }
+            alt={movie.title}
+        />
+      </div>
+      <div className="movie-info">
+        <h3 className="movie-title">{movie.title}</h3>
+        <div className="movie-details">
+          <span className="movie-rating">⭐ {movie.vote_average}</span>
+          <span className="movie-year">{movie.release_date.substring(0, 4)}</span>
+        </div>
+        <button onClick={toggleFavorite}>♡ Add to Favorites</button>
+      </div>
+    </div>
+  );
+};
+
+export default MovieCard;
