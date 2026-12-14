@@ -1,4 +1,14 @@
+import { useMovies } from "../contexts/MovieContext";
+
 function MovieCard({ movie }) {
+      const {
+        watchlist,
+        addToWatchlist,
+        removeFromWatchlist
+      } = useMovies();
+      const isInWatchlist = watchlist.some(
+        (item) => item.id === movie.id
+      );
       const toggleFavorite = () => {
       const favorites = JSON.parse(
         localStorage.getItem("favorites") || "[]"
@@ -42,6 +52,17 @@ function MovieCard({ movie }) {
           <span className="movie-year">{movie.release_date.substring(0, 4)}</span>
         </div>
         <button onClick={toggleFavorite}>♡ Add to Favorites</button>
+        <button
+          onClick={() =>
+            isInWatchlist
+              ? removeFromWatchlist(movie.id)
+              : addToWatchlist(movie)
+          }
+        >
+          {isInWatchlist
+            ? "Remove from Watchlist"
+            : "Add to Watchlist"}
+        </button>
       </div>
     </div>
   );
